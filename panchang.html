@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b71c1c"><title>पंचांग</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--z:.85}*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans Devanagari",system-ui,sans-serif;background:#ffe2ad;color:#2b1d12;padding-bottom:30px}
+header{position:sticky;top:0;z-index:5;background:#b71c1c;color:#fff;padding:calc(6px + env(safe-area-inset-top)) 10px 8px;box-shadow:0 2px 8px rgba(80,0,0,.3)}
+.hr{display:flex;align-items:center;gap:6px}.hr b{font-size:20px;flex:1;padding-left:6px}
+.ib{width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:#fff;font-size:26px;font-family:inherit}
+.dn{display:none;align-items:center;gap:8px;margin-top:6px}.dn.on{display:flex}
+.dn button{width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-size:22px}
+.dn input{flex:1;min-width:0;height:44px;border:0;border-radius:12px;padding:0 10px;font-size:16px;font-family:inherit;text-align:center}
+main{max-width:600px;margin:0 auto;padding:10px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gc{background:#fdd488;border:0;border-radius:6px;padding:12px;text-align:left;box-shadow:0 1px 4px rgba(80,40,0,.25);font-family:inherit;min-height:120px;color:#4a2a0a}
+.gc h4{margin:0 0 6px;font-size:calc(19px*var(--z));color:#a01212;font-weight:800;line-height:1.3}.gc h4 span{font-size:calc(26px*var(--z));margin-right:6px}
+.gc p{margin:0;font-size:calc(15px*var(--z));font-weight:600;line-height:1.5}.gc.sn{opacity:.55}
+.hero{background:#fff;border:1px solid #ecd9b8;border-radius:12px;padding:14px;text-align:center}
+.hero .d{font-size:calc(40px*var(--z));font-weight:800;color:#a01212;line-height:1.15}.hero .w{font-size:calc(16px*var(--z));font-weight:700}.hero .t{margin-top:4px;font-size:calc(15px*var(--z));color:#6a4a2a}
+.vr{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}.vr span,.i{background:#fde7a8;border:1px solid #f0b429;color:#7a1010;border-radius:14px;padding:3px 10px;font-size:calc(13px*var(--z));font-weight:700;font-style:normal}
+.i.g{background:#d9f2dc;border-color:#7fc58a;color:#14631f}.i.b{background:#fbd9d9;border-color:#e08a8a;color:#9b1111}
+.card{background:#fff;border:1px solid #ecd9b8;border-radius:12px;margin-top:10px;overflow:hidden}
+.card h3{margin:0;padding:9px 14px;background:#ffe9cf;color:#a01212;border-bottom:2px solid #b71c1c;font-size:calc(15px*var(--z))}
+.card p{margin:0;padding:10px 14px;font-size:calc(14.5px*var(--z));line-height:1.7}
+.r{display:flex;gap:10px;padding:9px 14px;border-top:1px solid #f3e6cc;font-size:calc(15px*var(--z))}.r:first-of-type{border-top:0}.r.now{background:#fff3cf}
+.r b{flex:0 0 40%;color:#7a3a10}.r div{flex:1}.bad b{color:#b71c1c}
+.mrow{display:flex;align-items:center;gap:10px;padding:9px 14px;border-top:1px solid #f3e6cc;cursor:pointer;min-height:52px}.mrow.td{background:#fff3d6}
+.mrow .n{flex:0 0 46px;text-align:center;font-weight:800;font-size:calc(20px*var(--z));color:#a01212}.mrow .n small{display:block;font-size:calc(11px*var(--z));color:#7a6a5a;font-weight:600}
+.mrow .x{flex:1;font-size:calc(14px*var(--z))}
+.btn{display:block;width:100%;margin-top:10px;min-height:48px;border:0;border-radius:10px;background:#b71c1c;color:#fff;font-weight:700;font-size:calc(16px*var(--z));font-family:inherit}.btn.w{background:#1da851}.btn.s{background:#fff;color:#a01212;border:1px solid #b71c1c}
+.nt{font-size:calc(12.5px*var(--z));color:#7a6a5a;text-align:center;margin:12px 6px 0;line-height:1.6}
+.f{padding:10px 14px}.f label{display:block;font-size:calc(13px*var(--z));font-weight:700;color:#7a3a10;margin-top:8px}
+.f input,.f select{width:100%;padding:11px;border:1px solid #d9c3a0;border-radius:10px;font-size:16px;font-family:inherit;margin-top:4px;background:#fff}
+.zr{display:flex;gap:8px;align-items:center;margin-top:6px}.zr button{flex:1;min-height:44px;border:1px solid #b71c1c;background:#fff;color:#a01212;border-radius:10px;font-size:18px;font-weight:800}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:19;display:none}#ov.on{display:block}
+#dr{position:fixed;top:0;left:0;bottom:0;width:82%;max-width:340px;background:#fdd98f;transform:translateX(-102%);transition:transform .2s;z-index:20;overflow:auto;padding-bottom:30px}#dr.on{transform:none}
+#dr .bn{background:linear-gradient(135deg,#8a1010,#c62828);color:#fff;padding:calc(26px + env(safe-area-inset-top)) 16px 16px}#dr .bn b{font-size:22px;display:block}#dr .bn small{opacity:.85}
+#dr h5{margin:0;padding:14px 16px 4px;color:#a01212;font-size:17px;font-weight:800}#dr button{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;padding:12px 16px;font-size:17px;font-weight:700;color:#8e1111;font-family:inherit;text-align:left;min-height:50px}#dr button.on{background:#fbbc5e}#dr button span{width:30px;text-align:center;font-size:22px}
+#t{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30;max-width:90%;text-align:center}#t.on{opacity:1}
+</style></head><body>
+<header><div class="hr"><button class="ib" id="mn" aria-label="मेनू">☰</button><b id="tt">पञ्चाङ्ग</b></div>
+<div class="dn" id="dn"><button id="pv" aria-label="पिछला">‹</button><input type="date" id="dt"><button id="nx" aria-label="अगला">›</button></div></header>
+<div id="ov"></div><div id="dr"></div><main id="m"></main><div id="t"></div>
+<script>
+/*CALC*/
+const R=Math.PI/180,mod=(a,b)=>((a%b)+b)%b,sn=x=>Math.sin(x*R);
+const TN='प्रतिपदा|द्वितीया|तृतीया|चतुर्थी|पंचमी|षष्ठी|सप्तमी|अष्टमी|नवमी|दशमी|एकादशी|द्वादशी|त्रयोदशी|चतुर्दशी'.split('|');
+const NK='अश्विनी|भरणी|कृत्तिका|रोहिणी|मृगशिरा|आर्द्रा|पुनर्वसु|पुष्य|आश्लेषा|मघा|पूर्वाफाल्गुनी|उत्तराफाल्गुनी|हस्त|चित्रा|स्वाति|विशाखा|अनुराधा|ज्येष्ठा|मूल|पूर्वाषाढ़ा|उत्तराषाढ़ा|श्रवण|धनिष्ठा|शतभिषा|पूर्वाभाद्रपद|उत्तराभाद्रपद|रेवती'.split('|');
+const YG='विष्कम्भ|प्रीति|आयुष्मान|सौभाग्य|शोभन|अतिगण्ड|सुकर्मा|धृति|शूल|गण्ड|वृद्धि|ध्रुव|व्याघात|हर्षण|वज्र|सिद्धि|व्यतीपात|वरीयान|परिघ|शिव|सिद्ध|साध्य|शुभ|शुक्ल|ब्रह्म|ऐन्द्र|वैधृति'.split('|');
+const KR='बव|बालव|कौलव|तैतिल|गर|वणिज|विष्टि (भद्रा)'.split('|');
+const RS='मेष|वृषभ|मिथुन|कर्क|सिंह|कन्या|तुला|वृश्चिक|धनु|मकर|कुम्भ|मीन'.split('|');
+const WD='रविवार|सोमवार|मंगलवार|बुधवार|बृहस्पतिवार|शुक्रवार|शनिवार'.split('|');
+const MN='जनवरी|फ़रवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितम्बर|अक्टूबर|नवम्बर|दिसम्बर'.split('|');
+const CITY={'चूरू (सादुलपुर)':[28.30,74.96],'नई दिल्ली':[28.6139,77.209],'जयपुर':[26.9124,75.7873],'बीकानेर':[28.0229,73.3119],'जोधपुर':[26.2389,73.0243],'मुंबई':[19.076,72.8777],'अहमदाबाद':[23.0225,72.5714],'लखनऊ':[26.8467,80.9462],'पटना':[25.5941,85.1376],'भोपाल':[23.2599,77.4126],'कोलकाता':[22.5726,88.3639],'चेन्नई':[13.0827,80.2707],'बेंगलुरु':[12.9716,77.5946],'हैदराबाद':[17.385,78.4867]};
+const jdOf=ms=>ms/864e5+2440587.5;
+function lons(jd){const T=(jd-2451545)/36525,L0=280.46646+36000.76983*T,M=357.52911+35999.05029*T,
+ s=L0+(1.914602-.004817*T)*sn(M)+.019993*sn(2*M)+.000289*sn(3*M),
+ Lm=218.3164477+481267.88123421*T,D=297.8501921+445267.1114034*T,Mp=134.9633964+477198.8675055*T,F=93.272095+483202.0175233*T,
+ m=Lm+6.288774*sn(Mp)+1.274027*sn(2*D-Mp)+.658314*sn(2*D)+.213618*sn(2*Mp)-.185116*sn(M)-.114332*sn(2*F)+.058793*sn(2*D-2*Mp)+.057066*sn(2*D-M-Mp)+.053322*sn(2*D+Mp)+.045758*sn(2*D-M)-.040923*sn(M-Mp)-.03472*sn(D)-.030383*sn(M+Mp)+.015327*sn(2*D-2*F)-.012528*sn(Mp+2*F)+.01098*sn(Mp-2*F);
+ return{s:mod(s,360),m:mod(m,360),ay:23.853+.01397*(jd-2451545)/365.25}}
+const tv=j=>{const l=lons(j);return mod(l.m-l.s,360)/12},kv=j=>{const l=lons(j);return mod(l.m-l.s,360)/6};
+const nv=j=>{const l=lons(j);return mod(l.m-l.ay,360)/(360/27)},yv=j=>{const l=lons(j);return mod(l.m+l.s-2*l.ay,360)/(360/27)};
+function nxt(f,jd){const v=Math.floor(f(jd));let a=jd,b;for(let i=1;i<=96;i++){b=jd+i/24;if(Math.floor(f(b))!==v){for(let k=0;k<30;k++){const m=(a+b)/2;Math.floor(f(m))===v?a=m:b=m}return b}a=b}return null}
+function segs(f,nm,j0,j1){const o=[];let j=j0;for(;;){const e=nxt(f,j),n=nm(Math.floor(f(j)));if(!e||e>=j1){o.push([n,null]);break}o.push([n,e]);j=e+1e-6}return o}
+function sunrs(jd,c){const n=Math.ceil(jd-2451545+.0008),J=n-c[1]/360,M=mod(357.5291+.98560028*J,360),C=1.9148*sn(M)+.02*sn(2*M)+.0003*sn(3*M),lam=mod(M+C+180+102.9372,360),
+ Jt=2451545+J+.0053*sn(M)-.0069*sn(2*lam),sd=sn(lam)*sn(23.4397),cd=Math.sqrt(1-sd*sd),
+ w=Math.acos((sn(-.833)-sn(c[0])*sd)/(Math.cos(c[0]*R)*cd))/R;return[Jt-w/360,Jt+w/360]}
+const tithiName=i=>i===30?'अमावस्या':i===15?'पूर्णिमा':TN[(i-1)%15];
+function calc(y,mo,d,c){
+ const jn=jdOf(Date.UTC(y,mo,d,12)-19800000),[r,s]=sunrs(jn,c),[r2]=sunrs(jn+1,c),l=lons(r),wd=new Date(Date.UTC(y,mo,d)).getUTCDay();
+ const ti=Math.floor(tv(r))+1,tS=Math.floor(tv(s))+1,mid=s+(r2-s)/2,tM=Math.floor(tv(mid))+1;
+ const v=[],tmd=Math.floor(tv((r+s)/2))+1;if(ti===11||ti===26||tmd===11||tmd===26)v.push('एकादशी व्रत');if(tS===13||tS===28)v.push('प्रदोष व्रत');if(ti===15)v.push('पूर्णिमा');if(ti===30)v.push('अमावस्या');
+ if(tM===29)v.push('मासिक शिवरात्रि');if(ti===4)v.push('विनायक चतुर्थी');if(ti===19)v.push('संकष्टी चतुर्थी');if(ti===8)v.push('दुर्गाष्टमी');if(ti===23)v.push('कालाष्टमी');
+ const ln=(s-r)/8,ri=[0,7,1,6,4,5,3,2][wd]+0,rk=r+ln*([8,2,7,5,6,4,3][wd]-1),h=(s-r)/30,md=(r+s)/2;
+ return{wd,r,s,r2,ti,pk:ti>15?'कृष्ण पक्ष':'शुक्ल पक्ष',v,
+  t:segs(tv,i=>tithiName(i+1),r,r2),n:segs(nv,i=>NK[i],r,r2),y:segs(yv,i=>YG[i],r,r2),
+  k:segs(kv,i=>i===0?'किंस्तुघ्न':i===57?'शकुनि':i===58?'चतुष्पद':i===59?'नाग':KR[(i-1)%7],r,r2),
+  cr:RS[Math.floor(mod(l.m-l.ay,360)/30)],sr:RS[Math.floor(mod(l.s-l.ay,360)/30)],rahu:[rk,rk+ln],abh:[md-h,md+h]}}
+const tm=(jd,wd)=>{const t=new Date(Math.round((jd-2440587.5)*1440)*6e4+19800000);let h=t.getUTCHours();const ap=h>=12?'PM':'AM';h=h%12||12;return String(h).padStart(2,'0')+':'+String(t.getUTCMinutes()).padStart(2,'0')+' '+ap+(wd!=null&&t.getUTCDate()!==wd?', '+t.getUTCDate()+' '+MN[t.getUTCMonth()].slice(0,5):'')};
+const sg=(a,d)=>a.map(x=>x[1]?x[0]+' — '+tm(x[1],d)+' तक':x[0]).join('<br>');
+/*UI*/
+const $=s=>document.querySelector(s),p2=n=>String(n).padStart(2,'0');
+const MS='चैत्र|वैशाख|ज्येष्ठ|आषाढ़|श्रावण|भाद्रपद|आश्विन|कार्तिक|मार्गशीर्ष|पौष|माघ|फाल्गुन'.split('|');
+const TR='जन्म|सम्पत्|विपत्|क्षेम|प्रत्यरि|साधक|वध|मैत्र|अतिमैत्र'.split('|'),TG=[0,1,0,1,0,1,0,1,1];
+const CH='उद्वेग|चर|लाभ|अमृत|काल|शुभ|रोग'.split('|'),CG=[0,1,1,1,0,1,0],HR='सूर्य|शुक्र|बुध|चन्द्र|शनि|गुरु|मंगल'.split('|'),HG=[2,1,1,1,0,1,0],ST=[0,3,6,2,5,1,4];
+const F=[[0,1,0,'हिन्दू नववर्ष (गुड़ी पड़वा)'],[0,9,5,'रामनवमी'],[0,15,0,'हनुमान जयन्ती'],[1,3,5,'अक्षय तृतीया'],[1,15,0,'बुद्ध पूर्णिमा'],[2,11,5,'निर्जला एकादशी'],[2,30,0,'वट सावित्री व्रत'],[3,2,0,'जगन्नाथ रथ यात्रा'],[3,11,5,'देवशयनी एकादशी'],[3,15,0,'गुरु पूर्णिमा'],[4,5,0,'नाग पंचमी'],[4,15,0,'रक्षा बन्धन'],[5,23,0,'कृष्ण जन्माष्टमी'],[5,4,3,'गणेश चतुर्थी'],[6,1,0,'शारदीय नवरात्रि प्रारम्भ'],[6,10,4,'विजयादशमी (दशहरा)'],[6,15,0,'शरद पूर्णिमा'],[7,19,1,'करवा चौथ'],[7,28,1,'धनतेरस'],[7,30,1,'दीपावली'],[7,1,0,'गोवर्धन पूजा'],[7,2,0,'भाई दूज'],[7,6,0,'छठ पूजा'],[7,11,5,'देवउठनी एकादशी'],[7,15,0,'कार्तिक पूर्णिमा'],[8,5,0,'विवाह पंचमी'],[8,11,5,'गीता जयन्ती / मोक्षदा एकादशी'],[9,11,5,'पौष पुत्रदा एकादशी'],[10,5,0,'वसन्त पंचमी'],[10,15,0,'माघ पूर्णिमा'],[11,29,2,'महाशिवरात्रि'],[11,15,5,'फाल्गुन पूर्णिमा (होलिका दहन)']];
+const MENU=[['पञ्चाङ्गम',[['cal','📅','हिन्दु कैलेण्डर'],['dp','📜','दैनिक पञ्चाङ्ग'],['fest','🏺','भारतीय त्यौहार'],['vrat','🪔','व्रत संग्रह'],['mt','🌙','मेरी तिथि']]],['ज्योतिष',[['soon','🔆','वैदिक राशिफल'],['soon','📒','कुण्डली'],['soon','📖','कुण्डली मिलान']]],['उपयोगिता',[['sank','🙏','सङ्कल्प'],['soon','🧭','दिशा यन्त्र'],['soon','❓','प्रश्नावली']]],['मुहूर्त',[['chog','🪔','चौघड़िया मुहूर्त'],['hora','🌞','होरा मुहूर्त'],['soon','🌅','लग्न मुहूर्त'],['cb','🌙','चन्द्रबलम'],['tb','⭐','ताराबलम'],['ved','⏳','वैदिक समय']]],['अन्य',[['soon','🛕','भक्ति गीतिकाव्य'],['set','🛠','सेटिंग्स'],['info','ℹ️','पञ्चाङ्ग जानकारी']]]];
+const TT={home:'पञ्चाङ्ग',cal:'हिन्दु कैलेण्डर',dp:'दैनिक पञ्चाङ्ग',fest:'भारतीय त्यौहार',vrat:'व्रत संग्रह',mt:'मेरी तिथि',sank:'सङ्कल्प',muh:'दैनिक मुहूर्त',chog:'चौघड़िया मुहूर्त',hora:'होरा मुहूर्त',cb:'चन्द्रबलम',tb:'ताराबलम',ved:'वैदिक समय',set:'सेटिंग्स',info:'पञ्चाङ्ग जानकारी',soon:'जल्द आ रहा है'};
+const DPG=['dp','chog','hora','cb','tb','sank','cal'];
+let S={};try{S=JSON.parse(localStorage.pcs||'{}')}catch(e){}
+if(!CITY[S.city])S.city='चूरू (सादुलपुर)';S.z=S.z||0;S.rs=S.rs||0;S.nk=S.nk||0;S.mt=S.mt||[];
+const sv=()=>localStorage.pcs=JSON.stringify(S),C=()=>CITY[S.city];
+let cur=new Date(),pg='home',tmr=null;
+const row=(a,b,c)=>`<div class="r ${c||''}"><b>${a}</b><div>${b}</div></div>`;
+const tag=g=>g===1?'<i class="i g">शुभ</i>':g===0?'<i class="i b">अशुभ</i>':'<i class="i">मध्यम</i>';
+const dstr=(y,m,d)=>`${d} ${MN[m]} ${y}`;
+function nmoon(jd){const l=lons(jd);let t=jd-mod(l.m-l.s,360)/12.19;for(let i=0;i<6;i++){const q=lons(t);t-=(mod(q.m-q.s+180,360)-180)/12.19}return t}
+function mas(r,ti,mo,y){const q=lons(nmoon(r)),am=(Math.floor(mod(q.s-q.ay,360)/30)+1)%12;return{am,pm:ti>15?(am+1)%12:am,vs:y+((am>=9&&mo<=3)?56:57)}}
+function dayc(){const y=cur.getFullYear(),m=cur.getMonth(),d=cur.getDate(),x=calc(y,m,d,C());x.Y=y;x.M=m;x.D=d;x.ms=mas(x.r,x.ti,m,y);return x}
+function fday(y,m,d,nr){const jn=jdOf(Date.UTC(y,m,d,12)-19800000),c=C(),[r,s]=sunrs(jn,c),[r2]=sunrs(jn+1,c),T=j=>Math.floor(tv(j))+1,ti=T(r),q=mas(r,ti,m,y),tt=[ti,T(s),T(s+(r2-s)/2),T((r+s)/2),T(r+.6*(s-r))],o=[];
+ F.forEach(f=>{if(f[0]===q.pm&&(f[2]===5?(ti===f[1]||tt[3]===f[1]):tt[f[2]]===f[1]))o.push(f[3])});
+ const a=lons(r),b=lons(r2),ra=Math.floor(mod(a.s-a.ay,360)/30),rb=Math.floor(mod(b.s-b.ay,360)/30);if(ra!==rb)o.push(rb===9?'मकर संक्रान्ति':RS[rb]+' संक्रान्ति');if(!nr){const p=new Date(y,m,d-1),pv=fday(p.getFullYear(),p.getMonth(),p.getDate(),1).o;for(let i=o.length-1;i>=0;i--)if(pv.includes(o[i])&&o[i].indexOf('संक्रान्ति')<0)o.splice(i,1)}return{o,key:q.pm*100+ti,q,ti}}
+const day0=(k)=>{const t=new Date();t.setDate(t.getDate()+k);return t};
+function pHome(){const L=[['cal','📅','हिन्दु कैलेण्डर','मास के सभी त्योहारों एवं उपवास के दिनों के साथ हिन्दु तिथियों का पूर्वावलोकन'],['dp','📜','दैनिक पञ्चाङ्ग','दिन के शुभ एवं अशुभ समय के साथ विस्तृत पञ्चाङ्ग'],['fest','🏺','भारतीय त्यौहार','वर्ष में होने वाले महत्वपूर्ण धार्मिक त्योहारों की सूची'],['muh','🪔','दैनिक मुहूर्त','चौघड़िया, होरा, चन्द्रबलम एवं ताराबलम मुहूर्त'],['vrat','🌿','व्रत संग्रह','एकादशी, प्रदोष, पूर्णिमा, अमावस्या और अन्य व्रत'],['mt','🌙','मेरी तिथि','अपनी स्वयं की तिथि को पञ्चाङ्ग में जोड़ें'],['ved','⏳','वैदिक समय','इष्टकाल - घटी, पल और विपल पर आधारित वैदिक समय'],['sank','🙏','सङ्कल्प','आज की तिथि, वार, नक्षत्र के साथ पूजा सङ्कल्प'],['soon','📒','कुण्डली','ग्रहों की स्थिति, विंशोत्तरी महादशा और कुण्डली मिलान'],['soon','🔆','वैदिक राशिफल','दैनिक और मासिक राशिफल'],['set','🛠','सेटिंग्स','पञ्चाङ्ग स्थान, अक्षर का आकार एवं अन्य सेटिंग्स'],['info','ℹ️','पञ्चाङ्ग जानकारी','पञ्चाङ्ग तत्वों, चौघड़िया आदि पर संक्षिप्त जानकारी']];
+ $('#m').innerHTML='<div class="g">'+L.map(z=>`<button class="gc ${z[0]==='soon'?'sn':''}" data-g="${z[0]}"><h4><span>${z[1]}</span>${z[2]}</h4><p>${z[3]}${z[0]==='soon'?' (जल्द)':''}</p></button>`).join('')+'</div>'}
+function pDp(){const x=dayc(),{Y:y,M:m,D:d}=x;
+ $('#m').innerHTML=`<div class="hero"><div class="w">${WD[x.wd]}</div><div class="d">${d} ${MN[m]} ${y}</div><div class="t">${tithiName(x.ti)} • ${x.pk}</div><div class="t">विक्रम संवत ${x.ms.vs} • ${MS[x.ms.pm]} (पूर्णिमान्त) / ${MS[x.ms.am]} (अमान्त)</div>${x.v.length?`<div class="vr">${x.v.map(v=>`<span>${v}</span>`).join('')}</div>`:''}</div>
+ <div class="card"><h3>आज का पंचांग — ${S.city}</h3>${row('तिथि',sg(x.t,d))}${row('नक्षत्र',sg(x.n,d))}${row('योग',sg(x.y,d))}${row('करण',sg(x.k,d))}${row('चन्द्र राशि',x.cr)}${row('सूर्य राशि',x.sr)}</div>
+ <div class="card"><h3>सूर्य और शुभ-अशुभ समय</h3>${row('सूर्योदय',tm(x.r))}${row('सूर्यास्त',tm(x.s))}${row('अभिजित मुहूर्त',tm(x.abh[0])+' – '+tm(x.abh[1]))}${row('राहु काल',tm(x.rahu[0])+' – '+tm(x.rahu[1]),'bad')}</div>
+ <button class="btn w" id="sh">🖼 इमेज बनाकर शेयर करें</button><p class="nt">गणना खगोलीय सूत्रों पर आधारित अनुमानित है; समय में कुछ मिनट का अंतर हो सकता है। व्रत-पूजा के निर्णय के लिए प्रमाणित पंचांग या पंडित जी से मिलान कर लें।</p>`;
+ $('#sh').onclick=()=>shareImg(x,d,m,y)}
+function pCal(){const y=cur.getFullYear(),m=cur.getMonth(),n=new Date(y,m+1,0).getDate(),t=new Date();let h=`<div class="card"><h3>${MN[m]} ${y} — ${S.city}</h3>`;
+ for(let d=1;d<=n;d++){const x=calc(y,m,d,C()),f=fday(y,m,d).o.filter(a=>!x.v.includes(a)),is=t.getFullYear()===y&&t.getMonth()===m&&t.getDate()===d;
+  h+=`<div class="mrow ${is?'td':''}" data-d="${d}"><div class="n">${d}<small>${WD[x.wd].slice(0,3)}</small></div><div class="x">${tithiName(x.ti)} • ${x.pk.slice(0,5)}<br>${x.v.concat(f).map(v=>`<i class="i">${v}</i> `).join('')}</div></div>`}
+ $('#m').innerHTML=h+'</div>'}
+function pFest(){let h='<div class="card"><h3>आगामी त्यौहार (अगले 12 महीने)</h3>';const t=new Date();
+ for(let k=0;k<370;k++){const q=day0(k),f=fday(q.getFullYear(),q.getMonth(),q.getDate()).o;f.forEach(n=>{h+=`<div class="mrow"><div class="n">${q.getDate()}<small>${MN[q.getMonth()].slice(0,4)}</small></div><div class="x"><b>${n}</b><br><small>${WD[q.getDay()]}${k?` • ${k} दिन बाद`:' • आज'}</small></div></div>`})}
+ $('#m').innerHTML=h+'</div><p class="nt">तिथि-आधारित गणना अनुमानित है; अधिक मास/क्षय तिथि के कारण कुछ त्योहारों की तारीख़ एक दिन आगे-पीछे हो सकती है।</p>'}
+function pVrat(){let h='<div class="card"><h3>आगामी व्रत (अगले 60 दिन)</h3>';
+ for(let k=0;k<60;k++){const q=day0(k),x=calc(q.getFullYear(),q.getMonth(),q.getDate(),C());if(x.v.length)h+=`<div class="mrow"><div class="n">${q.getDate()}<small>${MN[q.getMonth()].slice(0,4)}</small></div><div class="x"><b>${x.v.join(', ')}</b><br><small>${WD[q.getDay()]} • ${tithiName(x.ti)}${k?' • '+k+' दिन बाद':' • आज'}</small></div></div>`}
+ $('#m').innerHTML=h+'</div>'}
+function pMuh(){$('#m').innerHTML='<div class="g">'+[['chog','🪔','चौघड़िया','दिन एवं रात्रि के 8-8 चौघड़िया'],['hora','🌞','होरा','24 घण्टों की ग्रह-होरा'],['cb','🌙','चन्द्रबलम','आपकी राशि के लिए चन्द्र बल'],['tb','⭐','ताराबलम','आपके जन्म नक्षत्र के लिए तारा बल']].map(z=>`<button class="gc" data-g="${z[0]}"><h4><span>${z[1]}</span>${z[2]}</h4><p>${z[3]}</p></button>`).join('')+'</div>'}
+const isNow=(a,b)=>{const n=jdOf(Date.now());return n>=a&&n<b};
+function slots(x,n,f,idxF,gf){return `<div class="card"><h3>${n}</h3>${f.map(z=>`<div class="r ${isNow(z[0],z[1])?'now':''}"><b>${tm(z[0])} – ${tm(z[1])}</b><div>${idxF(z[2])} ${tag(gf(z[2]))}</div></div>`).join('')}</div>`}
+const sl=(a,b,n,k)=>{const o=[],h=(b-a)/n;for(let i=0;i<n;i++)o.push([a+h*i,a+h*(i+1),k+i]);return o};
+function pChog(){const x=dayc(),st=ST[x.wd];$('#m').innerHTML=slots(x,'दिन के चौघड़िया — '+WD[x.wd],sl(x.r,x.s,8,st),i=>CH[i%7],i=>CG[i%7])+slots(x,'रात्रि के चौघड़िया',sl(x.s,x.r2,8,st+5),i=>CH[i%7],i=>CG[i%7])+'<p class="nt">चौघड़िया सूर्योदय-सूर्यास्त के आधार पर गणना किये गये हैं। चालू समय पीले रंग में दिखता है।</p>'}
+function pHora(){const x=dayc(),st=ST[x.wd];$('#m').innerHTML=slots(x,'दिन की होरा — '+WD[x.wd],sl(x.r,x.s,12,st),i=>HR[i%7],i=>HG[i%7])+slots(x,'रात्रि की होरा',sl(x.s,x.r2,12,st+12),i=>HR[i%7],i=>HG[i%7])}
+const RSI=j=>mod(lons(j).m-lons(j).ay,360)/30;
+function pCb(){const x=dayc(),sg2=segs(RSI,i=>i,x.r,x.r2);let h='<div class="card"><h3>आपकी राशि</h3><div class="f"><select id="rs">'+RS.map((r,i)=>`<option value="${i}" ${i==S.rs?'selected':''}>${r}</option>`).join('')+'</select></div></div>';
+ h+='<div class="card"><h3>चन्द्रबलम — '+dstr(x.Y,x.M,x.D)+'</h3>';
+ sg2.forEach((z,k)=>{const from=k?sg2[k-1][1]:x.r,pos=((z[0]-S.rs+12)%12)+1,ok=[1,3,6,7,10,11].includes(pos),good=[1,3,6,7,10,11].map(p=>RS[(z[0]-(p-1)+12)%12]).join(', ');
+  h+=row('चन्द्र '+RS[z[0]]+' में<br><small>'+tm(from)+(z[1]?' से '+tm(z[1],x.D)+' तक':' से')+'</small>',`आपकी राशि के लिए: ${tag(ok?1:0)}<br><small>चन्द्रबल शुभ राशियाँ: ${good}</small>`)});
+ $('#m').innerHTML=h+'</div><p class="nt">चन्द्रमा जन्म राशि से 1, 3, 6, 7, 10, 11वें स्थान में हो तो चन्द्रबल शुभ माना जाता है।</p>';$('#rs').onchange=e=>{S.rs=+e.target.value;sv();pCb()}}
+function pTb(){const x=dayc(),sg2=segs(nv,i=>i,x.r,x.r2);let h='<div class="card"><h3>आपका जन्म नक्षत्र</h3><div class="f"><select id="nk">'+NK.map((r,i)=>`<option value="${i}" ${i==S.nk?'selected':''}>${r}</option>`).join('')+'</select></div></div><div class="card"><h3>ताराबलम — '+dstr(x.Y,x.M,x.D)+'</h3>';
+ sg2.forEach((z,k)=>{const from=k?sg2[k-1][1]:x.r,t=(((z[0]-S.nk+27)%27)%9);h+=row('नक्षत्र '+NK[z[0]]+'<br><small>'+tm(from)+(z[1]?' से '+tm(z[1],x.D)+' तक':' से')+'</small>',`${TR[t]} तारा (${t+1}) ${tag(TG[t])}`)});
+ $('#m').innerHTML=h+'</div><p class="nt">जन्म नक्षत्र से गिनने पर तारा: जन्म, सम्पत्, विपत्, क्षेम, प्रत्यरि, साधक, वध, मैत्र, अतिमैत्र। विपत्, प्रत्यरि और वध तारा अशुभ मानी जाती हैं।</p>';$('#nk').onchange=e=>{S.nk=+e.target.value;sv();pTb()}}
+function pVed(){const c=C(),u=()=>{const n=new Date(),jn=jdOf(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate(),12)-19800000),now=jdOf(Date.now());let r=sunrs(jn,c)[0];if(now<r)r=sunrs(jn-1,c)[0];
+  const g=(now-r)*60,gi=Math.floor(g),pa=Math.floor((g-gi)*60),vp=Math.floor((((g-gi)*60)-pa)*60);
+  $('#m').innerHTML=`<div class="hero"><div class="w">वैदिक समय — ${S.city}</div><div class="d">${gi} : ${p2(pa)} : ${p2(vp)}</div><div class="t">घटी : पल : विपल (सूर्योदय से)</div></div><div class="card"><h3>ग्रेगोरियन समय</h3>${row('अभी',tm(now))}${row('सूर्योदय',tm(r))}</div><p class="nt">1 दिन-रात = 60 घटी; 1 घटी = 24 मिनट; 1 घटी = 60 पल; 1 पल = 60 विपल।</p>`};u();tmr=setInterval(u,1000)}
+const tk=(y,m,d)=>fday(y,m,d).key;
+function pMt(){let h='<div class="card"><h3>नई तिथि जोड़ें</h3><div class="f"><label>नाम (जैसे: जन्मदिन)</label><input id="mn1"><label>तारीख़</label><input type="date" id="md1"><button class="btn" id="ma">जोड़ें</button></div></div>';
+ S.mt.forEach((e,i)=>{const[a,b,c]=e.d.split('-').map(Number),f=fday(a,b-1,c);let nx='';for(let k=1;k<=400;k++){const q=day0(k);if(tk(q.getFullYear(),q.getMonth(),q.getDate())===f.key){nx=dstr(q.getFullYear(),q.getMonth(),q.getDate())+' ('+k+' दिन बाद)';break}}
+  h+=`<div class="card"><h3>${e.n}</h3>${row('तारीख़',dstr(a,b-1,c))}${row('हिन्दू तिथि',tithiName(f.ti)+' • '+(f.ti>15?'कृष्ण':'शुक्ल')+' पक्ष<br><small>'+MS[f.q.pm]+' मास</small>')}${row('अगली बार',nx||'—')}<div class="f"><button class="btn s" data-x="${i}">हटाएँ</button></div></div>`});
+ $('#m').innerHTML=h+'<p class="nt">आपकी तिथियाँ केवल इसी फ़ोन में सेव रहती हैं।</p>';
+ $('#ma').onclick=()=>{const n=$('#mn1').value.trim(),d=$('#md1').value;if(!n||!d)return toast('नाम और तारीख़ भरें');S.mt.push({n,d});sv();pMt()}}
+function pSank(){const x=dayc(),vs=['रवि','सोम','मङ्गल','बुध','गुरु','शुक्र','शनि'][x.wd],tx=`ॐ विष्णुर्विष्णुर्विष्णुः। श्रीमद्भगवतो महापुरुषस्य विष्णोराज्ञया प्रवर्तमानस्य अद्य ब्रह्मणोऽह्नि द्वितीये परार्धे श्रीश्वेतवाराहकल्पे वैवस्वतमन्वन्तरे अष्टाविंशतितमे कलियुगे कलिप्रथमचरणे जम्बूद्वीपे भारतवर्षे भरतखण्डे आर्यावर्तैकदेशे ${S.city} क्षेत्रे विक्रमसंवत् ${x.ms.vs} ${MS[x.ms.pm]}मासे ${x.pk.replace(' पक्ष','')} पक्षे ${tithiName(x.ti)} तिथौ ${vs}वासरे ${x.n[0][0]} नक्षत्रे ${x.y[0][0]} योगे ${x.k[0][0]} करणे — [अपना नाम/गोत्र] अहं [अपना सङ्कल्प] निमित्तं पूजनं करिष्ये।`;
+ $('#m').innerHTML=`<div class="card"><h3>आज का सङ्कल्प — ${dstr(x.Y,x.M,x.D)}</h3><p id="sk">${tx}</p></div><button class="btn" id="cp">📋 कॉपी करें</button><button class="btn w" id="sw">शेयर करें</button><p class="nt">यह सामान्य प्रारूप है (मास पूर्णिमान्त गणना से)। अपने गोत्र, नाम और संकल्प के अनुसार पंडित जी से मिलान कर लें।</p>`;
+ $('#cp').onclick=()=>{navigator.clipboard?navigator.clipboard.writeText(tx).then(()=>toast('कॉपी हो गया')):toast('कॉपी उपलब्ध नहीं')};$('#sw').onclick=()=>navigator.share?navigator.share({text:tx}).catch(()=>{}):open('https://wa.me/?text='+encodeURIComponent(tx))}
+function pSet(){$('#m').innerHTML=`<div class="card"><h3>पञ्चाङ्ग स्थान</h3><div class="f"><select id="sc">${Object.keys(CITY).map(c=>`<option ${c===S.city?'selected':''}>${c}</option>`).join('')}</select></div></div>
+ <div class="card"><h3>अक्षर का आकार</h3><div class="f"><div class="zr"><button id="zm">A−</button><button id="zp">A+</button></div><p style="padding:6px 0 0;margin:0">वर्तमान आकार: ${S.z+1} / 5</p></div></div>
+ <div class="card"><h3>मेरी राशि और जन्म नक्षत्र</h3><div class="f"><label>राशि (चन्द्रबलम के लिए)</label><select id="s1">${RS.map((r,i)=>`<option value="${i}" ${i==S.rs?'selected':''}>${r}</option>`).join('')}</select><label>जन्म नक्षत्र (ताराबलम के लिए)</label><select id="s2">${NK.map((r,i)=>`<option value="${i}" ${i==S.nk?'selected':''}>${r}</option>`).join('')}</select></div></div>`;
+ $('#sc').onchange=e=>{S.city=e.target.value;sv();toast('स्थान बदल गया')};$('#s1').onchange=e=>{S.rs=+e.target.value;sv()};$('#s2').onchange=e=>{S.nk=+e.target.value;sv()};
+ $('#zm').onclick=()=>{S.z=Math.max(0,S.z-1);sv();setZ();pSet()};$('#zp').onclick=()=>{S.z=Math.min(4,S.z+1);sv();setZ();pSet()}}
+function pInfo(){const L=[['तिथि','चन्द्रमा और सूर्य के बीच 12° के अंतर से एक तिथि बनती है। 30 तिथियाँ: शुक्ल पक्ष की 15 (पूर्णिमा तक) और कृष्ण पक्ष की 15 (अमावस्या तक)।'],['नक्षत्र','आकाश के 27 बराबर भाग (13°20′ प्रत्येक); चन्द्रमा जिस भाग में हो वही नक्षत्र।'],['योग','सूर्य और चन्द्र के योग से बनने वाले 27 योग।'],['करण','आधी तिथि को करण कहते हैं; कुल 11 करण (विष्टि/भद्रा अशुभ)।'],['चौघड़िया','दिन और रात को 8-8 भागों में बाँटकर बने मुहूर्त: अमृत, शुभ, लाभ, चर शुभ; उद्वेग, काल, रोग अशुभ।'],['होरा','दिन-रात के 24 भाग, हर भाग का स्वामी एक ग्रह।'],['राहु काल','दिन का आठवाँ भाग, जिसमें शुभ कार्य नहीं किये जाते।'],['अभिजित मुहूर्त','दिन के मध्य का शुभ मुहूर्त।'],['चन्द्रबलम / ताराबलम','जन्म राशि और जन्म नक्षत्र के आधार पर दिन की अनुकूलता देखने की विधि।']];
+ $('#m').innerHTML=L.map(z=>`<div class="card"><h3>${z[0]}</h3><p>${z[1]}</p></div>`).join('')+'<p class="nt">गणनाएँ खगोलीय सूत्रों पर आधारित हैं (चित्रपक्ष/लाहिरी अयनांश)। यह ऐप किसी अन्य पञ्चाङ्ग साइट से डेटा नहीं लेती।</p>'}
+function pSoon(){$('#m').innerHTML='<div class="card"><h3>जल्द आ रहा है</h3><p>कुण्डली, कुण्डली मिलान, वैदिक राशिफल, लग्न मुहूर्त, दिशा यन्त्र, प्रश्नावली और भक्ति गीतिकाव्य (आरती, चालीसा) अगले संस्करण में जोड़े जाएँगे।</p></div>'}
+const PG={home:pHome,cal:pCal,dp:pDp,fest:pFest,vrat:pVrat,mt:pMt,sank:pSank,muh:pMuh,chog:pChog,hora:pHora,cb:pCb,tb:pTb,ved:pVed,set:pSet,info:pInfo,soon:pSoon};
+function render(){clearInterval(tmr);$('#tt').textContent=TT[pg];$('#dn').classList.toggle('on',DPG.includes(pg));$('#dt').value=`${cur.getFullYear()}-${p2(cur.getMonth()+1)}-${p2(cur.getDate())}`;
+ $('#dr').innerHTML=`<div class="bn"><b>🕉 पञ्चाङ्ग</b><small>${S.city}</small></div><button data-g="home" class="${pg==='home'?'on':''}"><span>🏠</span>होम</button>`+MENU.map(s=>`<h5>${s[0]}</h5>`+s[1].map(i=>`<button data-g="${i[0]}" class="${pg===i[0]?'on':''}"><span>${i[1]}</span>${i[2]}</button>`).join('')).join('');
+ PG[pg]();scrollTo(0,0)}
+function go(id,push){pg=PG[id]?id:'soon';$('#dr').classList.remove('on');$('#ov').classList.remove('on');if(push!==false)history.pushState({pg},'');render()}
+const ZS=[.85,1,1.15,1.3,1.5],setZ=()=>document.documentElement.style.setProperty('--z',ZS[S.z]);setZ();
+function toast(m){const t=$('#t');t.textContent=m;t.classList.add('on');clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove('on'),2800)}
+const step=k=>{pg==='cal'?cur.setMonth(cur.getMonth()+k,1):cur.setDate(cur.getDate()+k);render()};
+$('#mn').onclick=()=>{$('#dr').classList.add('on');$('#ov').classList.add('on')};$('#ov').onclick=()=>{$('#dr').classList.remove('on');$('#ov').classList.remove('on')};
+$('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);$('#tt').onclick=()=>go('home');
+$('#dt').onchange=e=>{if(e.target.value){const[a,b,c]=e.target.value.split('-');cur=new Date(+a,b-1,+c);render()}};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(g){go(g.dataset.g);return}const r=e.target.closest('.mrow[data-d]');if(r&&pg==='cal'){cur.setDate(+r.dataset.d);go('dp');return}const x=e.target.closest('[data-x]');if(x){S.mt.splice(+x.dataset.x,1);sv();pMt()}});
+onpopstate=e=>go(e.state&&e.state.pg||'home',false);
+history.replaceState({pg:'home'},'');
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+const pl=(a,d)=>a.map(z=>z[1]?z[0]+' — '+tm(z[1],d)+' तक':z[0]);
+async function shareImg(x,d,m,y){
+ const F='"Noto Sans Devanagari","Mangal",sans-serif',LH=58,PD=26;
+ try{await Promise.race([Promise.all(['400','600','700','800'].map(w=>document.fonts.load(w+' 30px '+F,'अ'))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+ const rows=[['तिथि',pl(x.t,d)],['नक्षत्र',pl(x.n,d)],['योग',pl(x.y,d)],['करण',pl(x.k,d)],['चन्द्र राशि',[x.cr]],['सूर्य राशि',[x.sr]],['सूर्योदय',[tm(x.r)]],['सूर्यास्त',[tm(x.s)]],['अभिजित मुहूर्त',[tm(x.abh[0])+' – '+tm(x.abh[1])]],['राहु काल',[tm(x.rahu[0])+' – '+tm(x.rahu[1])]]];
+ const sum=rows.reduce((a,r)=>a+r[1].length*LH+PD*2,0),y0=372+(x.v.length?100:0),H=y0+sum+130;
+ const c=document.createElement('canvas');c.width=1080;c.height=H;const g=c.getContext('2d');
+ g.fillStyle='#fff8ee';g.fillRect(0,0,1080,H);
+ const gr=g.createLinearGradient(0,0,1080,330);gr.addColorStop(0,'#7a1d00');gr.addColorStop(1,'#b8420f');g.fillStyle=gr;g.fillRect(0,0,1080,330);g.fillStyle='#f0b429';g.fillRect(0,330,1080,8);
+ g.textAlign='center';g.textBaseline='middle';g.fillStyle='#ffd9a0';g.font='700 40px '+F;g.fillText('🕉  पंचांग — '+S.city,540,60);
+ g.fillStyle='#fff';g.font='800 96px '+F;g.fillText(d+' '+MN[m]+' '+y,540,160);g.font='700 42px '+F;g.fillText(WD[x.wd]+' • '+tithiName(x.ti)+' • '+x.pk,540,250);
+ if(x.v.length){const t=x.v.join('  •  ');let fs=38;g.font='700 '+fs+'px '+F;while(g.measureText(t).width>940&&fs>22){fs-=2;g.font='700 '+fs+'px '+F}
+  const w=Math.min(1000,g.measureText(t).width+60);g.fillStyle='#fde7a8';rr(g,540-w/2,372,w,70,35);g.fill();g.strokeStyle='#f0b429';g.lineWidth=3;g.stroke();g.fillStyle='#7a1010';g.fillText(t,540,408)}
+ g.fillStyle='#fff';rr(g,30,y0,1020,sum,24);g.fill();g.strokeStyle='#ecd9b8';g.lineWidth=3;g.stroke();
+ let yy=y0;rows.forEach((r,i)=>{const h=r[1].length*LH+PD*2;if(i){g.strokeStyle='#f3e6cc';g.lineWidth=2;g.beginPath();g.moveTo(50,yy);g.lineTo(1030,yy);g.stroke()}
+  g.textAlign='left';g.fillStyle=r[0]==='राहु काल'?'#b71c1c':'#7a3a10';g.font='700 34px '+F;g.fillText(r[0],60,yy+h/2);
+  g.fillStyle='#2b1d12';r[1].forEach((t,k)=>{let fs=38;g.font='600 '+fs+'px '+F;while(g.measureText(t).width>610&&fs>22){fs-=2;g.font='600 '+fs+'px '+F}g.fillText(t,400,yy+PD+LH/2+k*LH)});yy+=h});
+ g.textAlign='center';g.fillStyle='#7a6a5a';g.font='500 28px '+F;g.fillText('गणना अनुमानित है — व्रत-पूजा के लिए प्रमाणित पंचांग से मिलान करें',540,H-60);
+ const b=await new Promise(r=>c.toBlob(r,'image/png')),f=new File([b],'panchang.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],text:'पंचांग '+d+' '+MN[m]+' '+y});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='panchang.png';a.click();toast('इमेज डाउनलोड हो गई — अब WhatsApp में भेज दें')}
+render();
+</script></body></html>
