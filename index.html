@@ -86,6 +86,8 @@ body::after{content:"🕉 सादुलपुर पंचांग • शु
 #shv .shb{max-width:460px;margin:0 auto}#shv img{display:block;width:100%;border:3px solid var(--gd);border-radius:12px;background:#fdf3df}
 #shv .sha{display:flex;flex-direction:column;gap:0}#shv .btn{text-decoration:none;text-align:center;display:flex;align-items:center;justify-content:center}#shv .nt{color:#f0c75a}
 .vd{position:relative;aspect-ratio:16/9;background:linear-gradient(160deg,#6e0000,#3a0000);border:2px solid var(--gd);border-radius:12px;overflow:hidden;cursor:pointer;margin-top:8px}.vd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.vd .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:46px;border-radius:14px;background:#e11d1d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+#ins{position:fixed;left:10px;right:10px;bottom:10px;z-index:40;display:flex;align-items:center;gap:10px;background:#6e0000;color:#fdf0d0;border:2px solid #f0c050;border-radius:14px;padding:10px 12px;box-shadow:0 6px 20px #0006}
+#ins span{flex:1;font-weight:700;line-height:1.4}#ins button{border:0;border-radius:10px;font:inherit;font-weight:800;padding:10px 14px;background:#f0c050;color:#3a0000}#ins .x{background:none;color:#fdf0d0;padding:6px}
 </style></head><body>
 <header><div class="hr"><button class="ib" id="mn" aria-label="मेनू">☰</button><b id="tt">सादुलपुर पंचांग</b></div>
 <div class="dn" id="dn"><button id="pv" aria-label="पिछला">‹</button><input type="date" id="dt"><button id="nx" aria-label="अगला">›</button></div></header>
@@ -144,14 +146,14 @@ const row=(a,b,c)=>`<div class="r ${c||''}"><b>${a}</b><div>${b}</div></div>`;
 const tag=g=>g===1?'<i class="i g">शुभ</i>':g===0?'<i class="i b">अशुभ</i>':'<i class="i">मध्यम</i>';
 const dstr=(y,m,d)=>`${d} ${MN[m]} ${y}`;
 function nmoon(jd){const l=lons(jd);let t=jd-mod(l.m-l.s,360)/12.19;for(let i=0;i<6;i++){const q=lons(t);t-=(mod(q.m-q.s+180,360)-180)/12.19}return t}
-function mas(r,ti,mo,y){const q=lons(nmoon(r)),am=(Math.floor(mod(q.s-q.ay,360)/30)+1)%12;return{am,pm:ti>15?(am+1)%12:am,vs:y+((am>=9&&mo<=3)?56:57)}}
+function mas(r,ti,mo,y){const q=lons(nmoon(r)),am=(Math.floor(mod(q.s-q.ay,360)/30)+1)%12;return{am,pm:ti>15?(am+1)%12:am,vs:y+((am>=8&&mo<=3)?56:57)}}
 function dayc(){const y=cur.getFullYear(),m=cur.getMonth(),d=cur.getDate(),x=calc(y,m,d,C());x.Y=y;x.M=m;x.D=d;x.ms=mas(x.r,x.ti,m,y);return x}
 function fday(y,m,d,nr){const jn=jdOf(Date.UTC(y,m,d,12)-19800000),c=C(),[r,s]=sunrs(jn,c),[r2]=sunrs(jn+1,c),T=j=>Math.floor(tv(j))+1,ti=T(r),q=mas(r,ti,m,y),tt=[ti,T(s),T(s+(r2-s)/2),T((r+s)/2),T(r+.6*(s-r))],o=[];
  F.forEach(f=>{if(f[0]===q.pm&&(f[2]===5?(ti===f[1]||tt[3]===f[1]):tt[f[2]]===f[1]))o.push(f[3])});
  const a=lons(r),b=lons(r2),ra=Math.floor(mod(a.s-a.ay,360)/30),rb=Math.floor(mod(b.s-b.ay,360)/30);if(ra!==rb)o.push(rb===9?'मकर संक्रान्ति':RS[rb]+' संक्रान्ति');if(!nr){const p=new Date(y,m,d-1),pv=fday(p.getFullYear(),p.getMonth(),p.getDate(),1).o;for(let i=o.length-1;i>=0;i--)if(pv.includes(o[i])&&o[i].indexOf('संक्रान्ति')<0)o.splice(i,1)}return{o,key:q.pm*100+ti,q,ti}}
 const day0=(k)=>{const t=new Date();t.setDate(t.getDate()+k);return t};
 function pHome(){const L=[['cal','📅','हिन्दु कैलेण्डर','मास के सभी त्योहारों एवं उपवास के दिनों के साथ हिन्दु तिथियों का पूर्वावलोकन'],['dp','📜','दैनिक पञ्चाङ्ग','दिन के शुभ एवं अशुभ समय के साथ विस्तृत पञ्चाङ्ग'],['fest','🏺','भारतीय त्यौहार','वर्ष में होने वाले महत्वपूर्ण धार्मिक त्योहारों की सूची'],['muh','🪔','दैनिक मुहूर्त','चौघड़िया, होरा, चन्द्रबलम एवं ताराबलम मुहूर्त'],['vrat','🌿','व्रत संग्रह','एकादशी, प्रदोष, पूर्णिमा, अमावस्या और अन्य व्रत'],['mt','🌙','मेरी तिथि','अपनी स्वयं की तिथि को पञ्चाङ्ग में जोड़ें'],['ved','⏳','वैदिक समय','इष्टकाल - घटी, पल और विपल पर आधारित वैदिक समय'],['sank','🙏','सङ्कल्प','आज की तिथि, वार, नक्षत्र के साथ पूजा सङ्कल्प'],['kd','📒','कुण्डली','ग्रहों की स्थिति, लग्न कुण्डली और विंशोत्तरी महादशा'],['km','📖','कुण्डली मिलान','वर-वधू के अष्टकूट (36 गुण) का मिलान'],['rf','🔆','वैदिक राशिफल','गोचर आधारित दैनिक और मासिक राशिफल'],['lg','🌅','लग्न मुहूर्त','विवाह के शुभ दिन — माह अनुसार'],['dy','🧭','दिशा यन्त्र','कम्पास, दिशाशूल और दिशाओं के देवता'],['pr','❓','प्रश्नावली','मन के प्रश्न का श्रद्धा-आधारित मार्गदर्शन'],['bh','🛕','भक्ति गीतिकाव्य','आरती, चालीसा, स्तोत्रम् और मन्त्र संग्रह'],['set','🛠','सेटिंग्स','पञ्चाङ्ग स्थान, अक्षर का आकार एवं अन्य सेटिंग्स'],['info','ℹ️','पञ्चाङ्ग जानकारी','पञ्चाङ्ग तत्वों, चौघड़िया आदि पर संक्षिप्त जानकारी']];
- $('#m').innerHTML='<div class="g">'+L.map(z=>`<button class="gc ${z[0]==='soon'?'sn':''}" data-g="${z[0]}"><h4><span>${z[1]}</span>${z[2]}</h4><p>${z[3]}${z[0]==='soon'?' (जल्द)':''}</p></button>`).join('')+'</div>'}
+ $('#m').innerHTML='<div class="g">'+L.map(z=>`<button class="gc ${z[0]==='soon'?'sn':''}" data-g="${z[0]}"><h4><span>${z[1]}</span>${z[2]}</h4><p>${z[3]}${z[0]==='soon'?' (जल्द)':''}</p></button>`).join('')+'<button class="gc" data-sa><h4><span>📤</span>ऐप शेयर करें</h4><p>सादुलपुर पंचांग अपने परिवार और मित्रों को भेजें</p></button></div>'}
 function pDp(){const x=dayc(),{Y:y,M:m,D:d}=x;
  $('#m').innerHTML=`<div class="hero"><div class="w">${WD[x.wd]}</div><div class="d">${d} ${MN[m]} ${y}</div><div class="t">${tithiName(x.ti)} • ${x.pk}</div><div class="t">विक्रम संवत ${x.ms.vs} • ${MS[x.ms.pm]} (पूर्णिमान्त) / ${MS[x.ms.am]} (अमान्त)</div>${x.v.length?`<div class="vr">${x.v.map(v=>`<span>${v}</span>`).join('')}</div>`:''}</div>
  <div class="card"><h3>आज का पंचांग — ${S.city}</h3>${row('तिथि',sg(x.t,d))}${row('नक्षत्र',sg(x.n,d))}${row('योग',sg(x.y,d))}${row('करण',sg(x.k,d))}${row('चन्द्र राशि',x.cr)}${row('सूर्य राशि',x.sr)}</div>
@@ -172,7 +174,7 @@ function pMuh(){$('#m').innerHTML='<div class="g">'+[['chog','🪔','चौघ�
 const isNow=(a,b)=>{const n=jdOf(Date.now());return n>=a&&n<b};
 function slots(x,n,f,idxF,gf){return `<div class="card"><h3>${n}</h3>${f.map(z=>`<div class="r ${isNow(z[0],z[1])?'now':''}"><b>${tm(z[0])} – ${tm(z[1])}</b><div>${idxF(z[2])} ${tag(gf(z[2]))}</div></div>`).join('')}</div>`}
 const sl=(a,b,n,k)=>{const o=[],h=(b-a)/n;for(let i=0;i<n;i++)o.push([a+h*i,a+h*(i+1),k+i]);return o};
-function pChog(){const x=dayc(),st=ST[x.wd];$('#m').innerHTML=slots(x,'दिन के चौघड़िया — '+WD[x.wd],sl(x.r,x.s,8,st),i=>CH[i%7],i=>CG[i%7])+slots(x,'रात्रि के चौघड़िया',sl(x.s,x.r2,8,st+5),i=>CH[i%7],i=>CG[i%7])+'<p class="nt">चौघड़िया सूर्योदय-सूर्यास्त के आधार पर गणना किये गये हैं। चालू समय पीले रंग में दिखता है।</p>'}
+function pChog(){const x=dayc(),st=ST[x.wd];$('#m').innerHTML=slots(x,'दिन के चौघड़िया — '+WD[x.wd],sl(x.r,x.s,8,st),i=>CH[i%7],i=>CG[i%7])+slots(x,'रात्रि के चौघड़िया',sl(x.s,x.r2,8,0),i=>CH[(st+5+i*5)%7],i=>CG[(st+5+i*5)%7])+'<p class="nt">चौघड़िया सूर्योदय-सूर्यास्त के आधार पर गणना किये गये हैं। चालू समय पीले रंग में दिखता है।</p>'}
 function pHora(){const x=dayc(),st=ST[x.wd];$('#m').innerHTML=slots(x,'दिन की होरा — '+WD[x.wd],sl(x.r,x.s,12,st),i=>HR[i%7],i=>HG[i%7])+slots(x,'रात्रि की होरा',sl(x.s,x.r2,12,st+12),i=>HR[i%7],i=>HG[i%7])}
 const RSI=j=>mod(lons(j).m-lons(j).ay,360)/30;
 function pCb(){const x=dayc(),sg2=segs(RSI,i=>i,x.r,x.r2);let h='<div class="card"><h3>आपकी राशि</h3><div class="f"><select id="rs">'+RS.map((r,i)=>`<option value="${i}" ${i==S.rs?'selected':''}>${r}</option>`).join('')+'</select></div></div>';
@@ -583,7 +585,7 @@ function pBr(){const c=BD[BC],x=c[2][BT][1][BI],z=S.bz||130;$('#tt').textContent
 
 const PG={bl:pBl,br:pBr,kd:pKd,km:pKm,rf:pRf,dy:pDy,pr:pPr,lg:pLg,bh:pBh,home:pHome,cal:pCal,dp:pDp,fest:pFest,vrat:pVrat,mt:pMt,sank:pSank,muh:pMuh,chog:pChog,hora:pHora,cb:pCb,tb:pTb,ved:pVed,set:pSet,info:pInfo,soon:pSoon};
 function render(){clearInterval(tmr);$('#tt').textContent=TT[pg];$('#dn').classList.toggle('on',DPG.includes(pg));$('#dt').value=`${cur.getFullYear()}-${p2(cur.getMonth()+1)}-${p2(cur.getDate())}`;
- $('#dr').innerHTML=`<div class="bn"><b>🕉 सादुलपुर पंचांग</b><small>॥ श्री गणेशाय नमः ॥</small></div><button data-g="home" class="${pg==='home'?'on':''}"><span>🏠</span>होम</button>`+MENU.map(s=>`<h5>${s[0]}</h5>`+s[1].map(i=>`<button data-g="${i[0]}" class="${pg===i[0]?'on':''}"><span>${i[1]}</span>${i[2]}</button>`).join('')).join('');
+ $('#dr').innerHTML=`<div class="bn"><b>🕉 सादुलपुर पंचांग</b><small>॥ श्री गणेशाय नमः ॥</small></div><button data-g="home" class="${pg==='home'?'on':''}"><span>🏠</span>होम</button>`+MENU.map(s=>`<h5>${s[0]}</h5>`+s[1].map(i=>`<button data-g="${i[0]}" class="${pg===i[0]?'on':''}"><span>${i[1]}</span>${i[2]}</button>`).join('')).join('')+'<h5>ऐप</h5><button data-sa><span>📤</span>ऐप शेयर करें</button>';
  PG[pg]();scrollTo(0,0)}
 function go(id,push){pg=PG[id]?id:'soon';$('#dr').classList.remove('on');$('#ov').classList.remove('on');if(push!==false)history.pushState({pg},'');render()}
 const ZS=[.85,1,1.15,1.3,1.5],setZ=()=>document.documentElement.style.setProperty('--z',ZS[S.z]);setZ();
@@ -596,38 +598,130 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(g)
 onpopstate=e=>go(e.state&&e.state.pg||'home',false);
 history.replaceState({pg:'home'},'');
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
-const pl=(a,d)=>a.map(z=>z[1]?z[0]+' — '+tm(z[1],d)+' तक':z[0]);
+/* ---- शेयर इमेज: अतिरिक्त पंचांग गणना ---- */
+const SV='प्रभव|विभव|शुक्ल|प्रमोद|प्रजापति|अंगिरा|श्रीमुख|भाव|युवा|धाता|ईश्वर|बहुधान्य|प्रमाथी|विक्रम|वृष|चित्रभानु|सुभानु|तारण|पार्थिव|व्यय|सर्वजित|सर्वधारी|विरोधी|विकृति|खर|नन्दन|विजय|जय|मन्मथ|दुर्मुख|हेमलम्ब|विलम्ब|विकारी|शार्वरी|प्लव|शुभकृत|शोभन|क्रोधी|विश्वावसु|पराभव|प्लवंग|कीलक|सौम्य|साधारण|विरोधकृत|परिधावी|प्रमादी|आनन्द|राक्षस|नल|पिंगल|कालयुक्त|सिद्धार्थी|रौद्र|दुर्मति|दुन्दुभि|रुधिरोद्गारी|रक्ताक्ष|क्रोधन|क्षय'.split('|');
+const RT='शिशिर|वसन्त|ग्रीष्म|वर्षा|शरद|हेमन्त'.split('|');
+const AMG=[42,48,54,52,38,35,54,44,56,54,44,42,45,44,38,38,34,38,44,48,44,34,34,42,40,48,54];
+const msid=j=>{const l=lons(j);return mod(l.m-l.ay,360)},ssid=j=>{const l=lons(j);return mod(l.s-l.ay,360)};
+const n28=L=>{if(L>=276+2/3&&L<280+8/9)return 21;const n=Math.floor(L/(360/27));return n<21?n:n+1};
+function cuts(f,a,b){const o=[];let p=a,v=f(a);for(let j=a;j<b;){j=Math.min(b,j+1/48);const w=f(j);if(w!==v){let l=p,h=j;for(let k=0;k<30;k++){const m=(l+h)/2;f(m)===v?l=m:h=m}o.push(h);v=w}p=j}return o}
+function when(key,test,a,b){const t=[a,...cuts(key,a,b),b],o=[];for(let i=0;i<t.length-1;i++){if(!test((t[i]+t[i+1])/2))continue;const z=o[o.length-1];if(z&&t[i]-z[1]<1e-4)z[1]=t[i+1];else o.push([t[i],t[i+1]])}return o}
+function amrit(r,r2){const f=j=>Math.floor(msid(j)/(360/27)),t=[r-1.2,...cuts(f,r-1.2,r2+1.2),r2+1.2],o=[];
+ for(let i=1;i<t.length-2;i++){const L=t[i+1]-t[i],s=t[i]+L*AMG[f(t[i]+L/2)]/60;if(s>=r&&s<r2)o.push([s,s+L*4/60])}return o}
+function extra(x,d,m,y){
+ const r=x.r,r2=x.r2,c=C(),jn=jdOf(Date.UTC(y,m,d,12)-19800000),ps=sunrs(jn-1,c)[1],nm=(r-ps)/15,l=lons(r),
+ key=j=>n28(msid(j))*100+n28(ssid(j)),cnt=j=>mod(n28(msid(j))-n28(ssid(j)),28)+1,
+ rkey=j=>Math.floor(msid(j)/(360/27))*100+Math.floor(ssid(j)/(360/27)),rc=j=>mod(Math.floor(msid(j)/(360/27))-Math.floor(ssid(j)/(360/27)),27)+1,
+ kk=j=>Math.floor(kv(j)),rs=j=>Math.floor(msid(j)/30),vs=x.ms.vs;
+ return{vs,sk:vs-135,vn:SV[mod(vs+9,60)],sn:SV[mod(vs-135+11,60)],
+  ritu:RT[Math.floor(mod(l.s-270,360)/60)],ayan:(ssid(r)>=90&&ssid(r)<270)?'दक्षिणायन':'उत्तरायण',
+  moon:[r,...cuts(rs,r,r2)].map(j=>RS[rs(j+1e-4)]).join(', '),
+  shool:['पश्चिम','पूर्व','उत्तर','उत्तर','दक्षिण','पश्चिम','पूर्व'][x.wd],
+  panch:when(rs,j=>msid(j)>=300,r,r2),
+  brahma:[[r-2*nm,r-nm]],abhi:[x.abh],amrit:amrit(r,r2),
+  ravi:when(rkey,j=>[4,6,9,10,13,20].includes(rc(j)),r,r2),
+  aadal:when(key,j=>[2,7,9,14,16,21,23,28].includes(cnt(j)),r,r2),
+  vidal:when(key,j=>[3,6,10,13,17,20,24,27].includes(cnt(j)),r,r2),
+  bhadra:when(kk,j=>{const i=kk(j);return i>=1&&i<=56&&(i-1)%7===6},r,r2),
+  rahu:[x.rahu]}}
+
+/* ---- शेयर इमेज: गहरा मरून-सुनहरा थीम ---- */
 async function shareImg(x,d,m,y){
- const F='"Noto Sans Devanagari","Mangal",sans-serif',LH=58,PD=26;
- try{await Promise.race([Promise.all(['400','600','700','800'].map(w=>document.fonts.load(w+' 30px '+F,'अ'))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
- const rows=[['तिथि',pl(x.t,d)],['नक्षत्र',pl(x.n,d)],['योग',pl(x.y,d)],['करण',pl(x.k,d)],['चन्द्र राशि',[x.cr]],['सूर्य राशि',[x.sr]],['सूर्योदय',[tm(x.r)]],['सूर्यास्त',[tm(x.s)]],['अभिजित मुहूर्त',[tm(x.abh[0])+' – '+tm(x.abh[1])]],['राहु काल',[tm(x.rahu[0])+' – '+tm(x.rahu[1])]]];
- const sum=rows.reduce((a,r)=>a+r[1].length*LH+PD*2,0),y0=372+(x.v.length?100:0),H=y0+sum+160;
- const c=document.createElement('canvas');c.width=1080;c.height=H;const g=c.getContext('2d');
- g.fillStyle='#fdf3df';g.fillRect(0,0,1080,H);g.strokeStyle='#e6b23a';g.lineWidth=10;g.strokeRect(5,5,1070,H-10);g.strokeStyle='#8b0000';g.lineWidth=3;g.strokeRect(17,17,1046,H-34);
- const gr=g.createLinearGradient(0,0,1080,330);gr.addColorStop(0,'#5e0000');gr.addColorStop(1,'#8b0000');g.fillStyle=gr;g.fillRect(0,0,1080,330);g.fillStyle='#e6b23a';g.fillRect(0,330,1080,8);
- g.textAlign='center';g.textBaseline='middle';g.fillStyle='#f0c75a';g.font='700 40px '+F;g.fillText('🕉  सादुलपुर पंचांग — '+S.city,540,60);
- g.fillStyle='#fff';g.font='800 96px '+F;g.fillText(d+' '+MN[m]+' '+y,540,160);g.font='700 42px '+F;g.fillText(WD[x.wd]+' • '+tithiName(x.ti)+' • '+x.pk,540,250);
- if(x.v.length){const t=x.v.join('  •  ');let fs=38;g.font='700 '+fs+'px '+F;while(g.measureText(t).width>940&&fs>22){fs-=2;g.font='700 '+fs+'px '+F}
-  const w=Math.min(1000,g.measureText(t).width+60);g.fillStyle='#fde7a8';rr(g,540-w/2,372,w,70,35);g.fill();g.strokeStyle='#e6b23a';g.lineWidth=3;g.stroke();g.fillStyle='#7a1010';g.fillText(t,540,408)}
- g.fillStyle='#fffaf0';rr(g,30,y0,1020,sum,24);g.fill();g.strokeStyle='#e6b23a';g.lineWidth=3;g.stroke();
- let yy=y0;rows.forEach((r,i)=>{const h=r[1].length*LH+PD*2;if(i){g.strokeStyle='#f0dcae';g.lineWidth=2;g.beginPath();g.moveTo(50,yy);g.lineTo(1030,yy);g.stroke()}
-  g.textAlign='left';g.fillStyle=r[0]==='राहु काल'?'#b00000':'#6e0000';g.font='700 34px '+F;g.fillText(r[0],60,yy+h/2);
-  g.fillStyle='#3b1d0e';r[1].forEach((t,k)=>{let fs=38;g.font='600 '+fs+'px '+F;while(g.measureText(t).width>610&&fs>22){fs-=2;g.font='600 '+fs+'px '+F}g.fillText(t,400,yy+PD+LH/2+k*LH)});yy+=h});
- g.textAlign='center';g.fillStyle='#8b0000';g.font='700 32px '+F;g.fillText('🙏 सादुलपुर पंचांग',540,H-92);g.fillStyle='#7a5a3a';g.font='500 26px '+F;g.fillText('गणना अनुमानित है — व्रत-पूजा के लिए प्रमाणित पंचांग से मिलान करें',540,H-48);
+ const F='"Noto Sans Devanagari","Mangal",sans-serif',GOLD='#f0c050',CRM='#fdf0d0',W=1080,H=1920;
+ try{await Promise.race([Promise.all(['700','800'].map(w=>document.fonts.load(w+' 30px '+F,'अ'))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+ const e=extra(x,d,m,y),dt=new Date(Date.UTC(y,m,d));
+ const t=j=>{const q=new Date(Math.round((j-2440587.5)*1440)*6e4+19800000);return tm(j)+(q.getUTCDate()!==dt.getUTCDate()?' ('+q.getUTCDate()+' '+MN[q.getUTCMonth()]+')':'')};
+ const chain=a=>a.map(z=>z[1]?z[0]+' '+t(z[1])+' तक':z[0]).join(', फिर ');
+ const span=a=>a.length?a.map(z=>t(z[0])+' से '+t(z[1])).join(', '):'आज नहीं';
+ const fest=[...new Set(x.v.concat(fday(y,m,d).o))];
+ const pairs=[['विक्रम संवत',e.vs+' '+e.vn],['शक संवत',e.sk+' '+e.sn],['सूर्योदय',tm(x.r)],['सूर्यास्त',tm(x.s)],['माह',MS[x.ms.pm]],['पक्ष',x.pk],['ऋतु',e.ritu],['अयन',e.ayan],['सूर्य राशि',x.sr],['चंद्र राशि',e.moon],['पंचक',e.panch.length?'हाँ':'नहीं'],['दिशा शूल',e.shool]];
+ const main=[['तिथि',chain(x.t)],['नक्षत्र',chain(x.n)],['योग',chain(x.y)],['करण',chain(x.k)]];
+ if(e.panch.length)main.push(['पंचक',span(e.panch)]);
+ const muh=[['ब्रह्म मुहूर्त',span(e.brahma)],['अभिजित मुहूर्त',x.wd===3?'आज नहीं':span(e.abhi)],['अमृत काल',span(e.amrit)],['रवि योग',span(e.ravi)],['आडल योग',span(e.aadal)],['विडाल योग',span(e.vidal)],['भद्रा',span(e.bhadra)],['राहु काल',span(e.rahu)]];
+
+ const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const font=(w,s)=>g.font=w+' '+s+'px '+F;
+ /* अक्षर मोटे दिखें इसलिए उसी रंग की पतली बाहरी रेखा */
+ const ink=g.fillText.bind(g);g.fillText=(text,px,py)=>{g.save();g.strokeStyle=g.fillStyle;g.lineWidth=parseFloat(g.font.split(' ')[1])*.028;g.lineJoin='round';g.strokeText(text,px,py);g.restore();ink(text,px,py)};
+ const fit=(text,w,s,max)=>{font(w,s);while(g.measureText(text).width>max&&s>18)font(w,--s);return s};
+ const line=(a,b,yy,w)=>{g.strokeStyle=GOLD;g.lineWidth=w||3;g.beginPath();g.moveTo(a,yy);g.lineTo(b,yy);g.stroke()};
+ const mid=(text,yy,w,s,col,max)=>{g.textAlign='center';fit(text,w,s,max||940);g.fillStyle=col;g.fillText(text,W/2,yy)};
+ const orn=(yy,len)=>{line(540-len,510,yy);line(570,540+len,yy);g.fillStyle=GOLD;g.beginPath();g.moveTo(540,yy-15);g.lineTo(555,yy);g.lineTo(540,yy+15);g.lineTo(525,yy);g.fill()};
+ /* पृष्ठभूमि और फ्रेम */
+ const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#2a0909');gr.addColorStop(1,'#5c0f0f');g.fillStyle=gr;g.fillRect(0,0,W,H);
+ g.fillStyle='#190404';g.fillRect(0,0,W,162);line(0,W,167,10);
+ g.strokeStyle=GOLD;g.lineWidth=7;g.strokeRect(36,213,1008,1671);g.lineWidth=3;g.strokeRect(56,233,968,1631);
+ g.textBaseline='middle';
+ mid('॥ श्री गणेशाय नमः ॥',52,'800',46,GOLD);
+ mid('सादुलपुर पंचांग • '+S.city,118,'700',34,CRM);
+ mid(d+' '+MN[m]+' '+y,300,'800',84,CRM);
+ mid(WD[x.wd],383,'800',50,GOLD);
+ orn(432,230);
+
+ /* मुख्य सामग्री: जगह के अनुसार अक्षर का आकार अपने-आप तय होता है */
+ const L=84,RW=912;
+ const wrap=(text,first,rest)=>{const out=[];let cur='';for(const w of text.split(' ')){const nxt=cur?cur+' '+w:w;if(cur&&g.measureText(nxt).width>(out.length?rest:first)){out.push(cur);cur=w}else cur=nxt}out.push(cur);return out};
+ function body(s,draw){
+  let yy=484;const lh=s*1.48;
+  const kv_=(k,v,px,max)=>{g.textAlign='left';font('800',s);const lw=g.measureText(k+' : ').width;fit(v,'700',s,max-lw);const used=g.font;if(draw){font('800',s);g.fillStyle=GOLD;g.fillText(k+' : ',px,yy);g.font=used;g.fillStyle=CRM;g.fillText(v,px+lw,yy)}};
+  for(let i=0;i<pairs.length;i+=2){kv_(pairs[i][0],pairs[i][1],L,450);kv_(pairs[i+1][0],pairs[i+1][1],556,440);yy+=lh}
+  const list=a=>a.forEach(([k,v])=>{g.textAlign='left';font('800',s);const lw=g.measureText(k+' : ').width;font('700',s);
+   wrap(v,RW-lw,RW-30).forEach((ln,i)=>{if(draw){if(!i){font('800',s);g.fillStyle=k==='राहु काल'||k==='भद्रा'?'#ff9a76':GOLD;g.fillText(k+' : ',L,yy)}font('700',s);g.fillStyle=CRM;g.fillText(ln,i?L+30:L+lw,yy)}yy+=lh*(1-(i?.05:0))});yy+=5});
+  const head=text=>{yy+=14;if(draw){mid(text,yy+4,'800',s+12,GOLD);line(110,300,yy+4);line(780,970,yy+4)}yy+=lh+16};
+  yy+=8;if(draw)line(84,996,yy-lh/2-2,2);yy+=12;
+  list(main);head('महत्वपूर्ण मुहूर्त');list(muh);
+  yy+=14;if(draw)line(84,996,yy-lh/2,2);yy+=18;
+  g.textAlign='center';font('800',s+6);wrap('व्रत/त्यौहार : '+(fest.length?fest.join(', '):'कोई विशेष नहीं'),RW,RW).forEach(ln=>{if(draw){g.textAlign='center';g.fillStyle=CRM;g.fillText(ln,540,yy)}yy+=lh+6});
+  return yy}
+ let s=40;while(s>22&&body(s,false)>1708)s--;
+ const spare=Math.max(0,1708-body(s,false));
+ g.save();g.translate(0,spare/2);body(s,true);g.restore();
+
+ orn(1742,230);
+ mid('ईश्वर आपकी रक्षा करें 🙏',1792,'800',46,GOLD);
+ mid('— सादुलपुर पंचांग •  समय अनुमानित हैं',1842,'700',26,CRM);
  const b=await new Promise(r=>c.toBlob(r,'image/png'));
  showShare(b,'सादुलपुर-पंचांग-'+d+'-'+MN[m]+'-'+y+'.png')}
+/* ऐप का डाउनलोड लिंक: नीचे '' के बीच अपना लिंक लिखें। खाली रहने पर ऐप का अपना वेब पता लगेगा। */
+const APP_LINK='https://pksdlp.github.io/sadulpur-panchang/';
+const appLink=()=>APP_LINK||(location.protocol==='https:'?location.origin+location.pathname.replace(/index\.html$/,''):'');
+const shareText=()=>appLink()?'📲 इंस्टॉल करें — सादुलपुर पंचांग\n👇 नीचे लिंक पर क्लिक करें\n'+appLink():'';
+async function shareApp(){
+ $('#dr').classList.remove('on');$('#ov').classList.remove('on');
+ const text=shareText();
+ if(!text){toast('ऐप का लिंक अभी जोड़ा नहीं गया है');return}
+ if(navigator.share){try{await navigator.share({text});return}catch(e){if(e&&e.name==='AbortError')return}}
+ location.href='https://wa.me/?text='+encodeURIComponent(text)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-sa]'))shareApp()});
 function showShare(b,name){
  const f=new File([b],name,{type:'image/png'}),u=URL.createObjectURL(b);
  const can=!!(navigator.canShare&&navigator.canShare({files:[f]}));
  const o=document.createElement('div');o.id='shv';
- o.innerHTML=`<div class="shb"><img src="${u}" alt="पंचांग"><div class="sha">${can?'<button class="btn w" id="shGo">📤 WhatsApp / शेयर करें</button>':''}<a class="btn s" id="shDl" href="${u}" download="${name}">⬇ इमेज सेव करें</a><button class="btn s" id="shX">बंद करें</button></div><p class="nt">${can?'':'अगर शेयर नहीं खुले तो इमेज सेव करें या इमेज को देर तक दबाकर सेव/शेयर करें।'}</p></div>`;
+ o.innerHTML=`<div class="shb"><img src="${u}" alt="पंचांग"><div class="sha">${can?'<button class="btn w" id="shGo">📤 WhatsApp / शेयर करें</button>':''}<a class="btn s" id="shDl" href="${u}" download="${name}">⬇ इमेज सेव करें</a>${shareText()?'<button class="btn s" id="shLk">🔗 लिंक वाला संदेश कॉपी करें</button>':''}<button class="btn s" id="shX">बंद करें</button></div><p class="nt">${can?'':'अगर शेयर नहीं खुले तो इमेज सेव करें या इमेज को देर तक दबाकर सेव/शेयर करें।'}</p></div>`;
  document.body.appendChild(o);
  const close=()=>{o.remove();URL.revokeObjectURL(u)};
  o.querySelector('#shX').onclick=close;
+ const lk=o.querySelector('#shLk');
+ if(lk)lk.onclick=()=>navigator.clipboard?navigator.clipboard.writeText(shareText()).then(()=>toast('संदेश कॉपी हो गया')):toast('कॉपी उपलब्ध नहीं');
  const go=o.querySelector('#shGo');
- if(go)go.onclick=async()=>{try{await navigator.share({files:[f]})}catch(e){if(e&&e.name!=='AbortError')toast('शेयर नहीं हो पाया — इमेज सेव करके भेजें')}};
+ if(go)go.onclick=async()=>{try{const text=shareText();if(text&&navigator.clipboard)navigator.clipboard.writeText(text).catch(()=>{});
+  await navigator.share(text?{files:[f],text}:{files:[f]})}catch(e){if(e&&e.name!=='AbortError')toast('शेयर नहीं हो पाया — इमेज सेव करके भेजें')}};
  o.querySelector('#shDl').onclick=()=>toast('इमेज डाउनलोड हो रही है')
 }
-render();
+/* इंस्टॉल पट्टी: लिंक खुलते ही दिखती है, इंस्टॉल किए हुए ऐप में नहीं */
+let instEv=null;
+const installed=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function installBar(){
+ if(installed()||location.protocol!=='https:'||document.getElementById('ins'))return;
+ const o=document.createElement('div');o.id='ins';
+ o.innerHTML='<span>📲 सादुलपुर पंचांग इंस्टॉल करें</span><button id="insGo">इंस्टॉल</button><button class="x" id="insX" aria-label="बंद करें">✕</button>';
+ document.body.appendChild(o);
+ o.querySelector('#insX').onclick=()=>o.remove();
+ o.querySelector('#insGo').onclick=async()=>{
+  if(instEv){const ev=instEv;instEv=null;ev.prompt();const c=await ev.userChoice;if(c.outcome==='accepted')o.remove();return}
+  alert(/iphone|ipad|ipod/i.test(navigator.userAgent)?'Safari में शेयर बटन दबाएँ, फिर "होम स्क्रीन में जोड़ें" चुनें।':'Chrome में ऊपर ⋮ मेनू दबाएँ, फिर "ऐप इंस्टॉल करें" या "होम स्क्रीन पर जोड़ें" चुनें।\nWhatsApp के अंदर खुला हो तो पहले "Chrome में खोलें" दबाएँ।')}}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;installBar()});
+addEventListener('appinstalled',()=>{const o=document.getElementById('ins');if(o)o.remove();toast('ऐप इंस्टॉल हो गया')});
+render();installBar();
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script></body></html>
